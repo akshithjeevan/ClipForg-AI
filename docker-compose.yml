@@ -1,0 +1,68 @@
+services:
+  # MongoDB Database
+  mongo:
+    image: mongo:7.0
+    container_name: clipforge-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: clipforge
+
+  # Redis Cache & Queue
+  redis:
+    image: redis:7-alpine
+    container_name: clipforge-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+  # Express Backend API
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.api
+    container_name: clipforge-api
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - WEB_URL=http://localhost:3000
+      - API_URL=http://localhost:5000
+      - MONGODB_URI=mongodb://mongo:27017/clipforge
+      - REDIS_URL=redis://redis:6379
+      - JWT_ACCESS_SECRET=clipforge_super_secure_access_secret_key_32chars_min!
+      - JWT_REFRESH_SECRET=clipforge_super_secure_refresh_secret_key_32chars_min!
+      - STORAGE_PROVIDER=local
+      - STORAGE_LOCAL_PATH=./storage
+    volumes:
+      - clipforge-storage:/app/storage
+    depends_on:
+      - mongo
+      - redis
+
+  # Next.js Web Frontend
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.web
+    container_name: clipforge-web
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:5000
+    depends_on:
+      - api
+
+volumes:
+  mongo-data:
+  redis-data:
+  clipforge-storage:
+

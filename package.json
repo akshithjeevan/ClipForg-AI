@@ -1,0 +1,24 @@
+{
+  "name": "clipforge-ai",
+  "version": "1.0.0",
+  "description": "ClipForge AI - Full-Stack AI Video Clipping SaaS Platform",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev || npm run dev:all",
+    "dev:api": "pnpm --filter @clipforge/api dev",
+    "dev:web": "pnpm --filter @clipforge/web dev",
+    "build": "pnpm --filter \"@clipforge/*\" build",
+    "test": "pnpm --filter \"@clipforge/*\" test",
+    "lint": "pnpm --filter \"@clipforge/*\" lint"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "prettier": "^3.5.0"
+  },
+  "packageManager": "pnpm@10.33.0"
+}
+

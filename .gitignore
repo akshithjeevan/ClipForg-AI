@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+dist/
+build/
+.next/
+out/
+
+# Environment Variables
+.env
+.env.local
+.env.production
+.env*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# Video storage uploads & temp files
+uploads/
+temp/
+storage/
+*.mp4
+*.mp3
+*.wav
+*.ass
+*.srt
+!demo/
+
+# OS files & local runtime data
+.DS_Store
+Thumbs.db
+data/
+LIVE_URLS.txt
+
